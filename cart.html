@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shopping Cart</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let loginStatus =
+            localStorage.getItem("loggedIn")
+            === "true"
+            ? "Logged In"
+            : "Guest";
+
+        if(window.s){
+
+            s.eVar1 = loginStatus;
+        }
+        $("#logoutBtn").click(function(){
+
+            localStorage.clear();
+
+            if(window.s){
+
+                s.linkTrackVars =
+                    "events,eVar6";
+
+                s.linkTrackEvents =
+                    "event8";
+
+                s.events =
+                    "event8";
+
+                s.eVar6 =
+                    "Logout";
+
+                s.tl(
+                    true,
+                    "o",
+                    "Logout"
+                );
+            }
+
+            window.location =
+            "login.html";
+        });
+    
+    </script>
+    <style>
+
+        body{
+            padding:20px;
+            font-family:Arial;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        td,th{
+            border:1px solid #ccc;
+            padding:10px;
+        }
+
+        button{
+            padding:12px;
+            background:green;
+            color:white;
+            border:none;
+        }
+
+        
+        .butn{
+            padding:12px;
+            background:#0078d4;
+            color:white;
+            border:none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <button id="logoutBtn" class="butn">Logout</button>
+</div>
+<h1>Shopping Cart</h1>
+
+<table>
+
+<thead>
+<tr>
+    <th>Product</th>
+    <th>Price</th>
+</tr>
+</thead>
+
+<tbody id="cartTable"></tbody>
+
+</table>
+
+<br>
+
+<h2>
+Grand Total :
+₹ <span id="totalAmount">0</span>
+</h2>
+
+<button id="checkoutBtn">
+Proceed To Checkout
+</button>
+
+<script>
+
+var cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+var total=0;
+
+$.each(cart,function(i,item){
+
+    $("#cartTable").append(`
+        <tr>
+            <td>${item.name}</td>
+            <td>₹ ${item.price}</td>
+        </tr>
+    `);
+
+    total+=Number(item.price);
+});
+
+$("#totalAmount").text(total);
+
+/*
+ Adobe Analytics Cart View
+*/
+
+if(window.s){
+
+    s.pageName="Cart";
+
+    s.events="scOpen";
+
+    s.t();
+}
+
+
+$("#checkoutBtn").click(function(){
+
+    /*
+      Adobe Checkout Event
+    */
+
+    if(window.s){
+
+        let productString="";
+
+        $.each(cart,function(i,p){
+
+            productString +=
+            ";" +
+            p.name +
+            ";1;" +
+            p.price;
+
+            if(i!==cart.length-1){
+                productString+=",";
+            }
+        });
+
+        s.linkTrackVars="events,products";
+        s.linkTrackEvents="scCheckout";
+
+        s.events="scCheckout";
+        s.products=productString;
+
+        s.tl(true,"o","Checkout");
+    }
+
+    window.location="checkout.html";
+});
+
+</script>
+
+</body>
+</html>

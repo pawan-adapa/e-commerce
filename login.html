@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let loginStatus =
+            localStorage.getItem("loggedIn")
+            === "true"
+            ? "Logged In"
+            : "Guest";
+
+        if(window.s){
+
+            s.eVar1 = loginStatus;
+        }
+    </script>
+    <style>
+        body{
+            font-family:Arial;
+            padding:40px;
+            max-width:400px;
+            margin:auto;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#0078d4;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        .error{
+            color:red;
+            margin-top:10px;
+        }
+
+        .success{
+            color:green;
+            margin-top:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Customer Login</h2>
+
+<input
+    type="text"
+    id="username"
+    placeholder="Username">
+
+<input
+    type="password"
+    id="password"
+    placeholder="Password">
+
+<button id="loginBtn">
+    Login
+</button>
+
+<div id="message"></div>
+
+<script>
+
+$("#loginBtn").click(function(){
+
+    let username=$("#username").val();
+    let password=$("#password").val();
+
+    if(username==="admin" &&
+       password==="admin")
+    {
+
+        localStorage.setItem(
+            "loggedIn",
+            "true"
+        );
+
+        localStorage.setItem(
+            "userName",
+            username
+        );
+
+        $("#message")
+            .html(
+            '<div class="success">Login Successful</div>'
+            );
+
+        /*
+         Adobe Login Success
+        */
+
+        if(window.s){
+
+            s.linkTrackVars =
+                "events,eVar6";
+
+            s.linkTrackEvents =
+                "event6";
+
+            s.events =
+                "event6";
+
+            s.eVar6 =
+                "Login Success";
+
+            s.tl(
+                true,
+                "o",
+                "Login Success"
+            );
+        }
+
+        setTimeout(function(){
+
+            window.location =
+              "home.html";
+
+        },1500);
+
+    }
+    else{
+
+        $("#message")
+            .html(
+            '<div class="error">Invalid Credentials</div>'
+            );
+
+        /*
+         Adobe Login Failure
+        */
+
+        if(window.s){
+
+            s.linkTrackVars =
+                "events,eVar6";
+
+            s.linkTrackEvents =
+                "event7";
+
+            s.events =
+                "event7";
+
+            s.eVar6 =
+                "Login Failure";
+
+            s.tl(
+                true,
+                "o",
+                "Login Failure"
+            );
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>

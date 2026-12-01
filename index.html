@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adobe Analytics Demo Store</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let loginStatus =
+            localStorage.getItem("loggedIn")
+            === "true"
+            ? "Logged In"
+            : "Guest";
+
+        if(window.s){
+
+            s.eVar1 = loginStatus;
+        }
+        $("#logoutBtn").click(function(){
+
+            localStorage.clear();
+
+            if(window.s){
+
+                s.linkTrackVars =
+                    "events,eVar6";
+
+                s.linkTrackEvents =
+                    "event8";
+
+                s.events =
+                    "event8";
+
+                s.eVar6 =
+                    "Logout";
+
+                s.tl(
+                    true,
+                    "o",
+                    "Logout"
+                );
+            }
+
+            window.location =
+            "login.html";
+        });
+    
+    </script>
+    <style>
+        body{
+            font-family:Arial;
+            padding:20px;
+        }
+
+        .product{
+            border:1px solid #ddd;
+            padding:15px;
+            margin:15px;
+            width:250px;
+            display:inline-block;
+        }
+
+        button{
+            background:#0078d4;
+            color:white;
+            border:none;
+            padding:10px;
+            cursor:pointer;
+        }
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <a href="cart.html">🛒 Cart</a>
+    <button id="logoutBtn">Logout</button>
+</div>
+
+<div id="products"></div>
+
+<script>
+
+var productList = [
+{
+    id:"P1001",
+    name:"Laptop",
+    price:50000,
+    image:"💻"
+},
+{
+    id:"P1002",
+    name:"Mobile",
+    price:20000,
+    image:"📱"
+},
+{
+    id:"P1003",
+    name:"Headphones",
+    price:5000,
+    image:"🎧"
+}
+];
+
+$.each(productList,function(index,product){
+
+    $("#products").append(`
+        <div class="product">
+            <h2>${product.image}</h2>
+            <h3>${product.name}</h3>
+            <p>₹ ${product.price}</p>
+
+            <button class="addCart"
+                data-id="${product.id}"
+                data-name="${product.name}"
+                data-price="${product.price}">
+                Add To Cart
+            </button>
+        </div>
+    `);
+
+});
+
+$(document).on("click",".addCart",function(){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let product = {
+        id:$(this).data("id"),
+        name:$(this).data("name"),
+        price:$(this).data("price"),
+        qty:1
+    };
+
+    cart.push(product);
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    alert(product.name + " Added");
+
+    /*
+      Adobe Analytics Add To Cart
+    */
+
+    if(window.s){
+
+        s.linkTrackVars="events,products";
+        s.linkTrackEvents="scAdd";
+
+        s.events="scAdd";
+
+        s.products=
+            ";" + product.name +
+            ";1;" +
+            product.price;
+
+        s.tl(true,"o","Add To Cart");
+    }
+
+});
+
+</script>
+
+</body>
+</html>

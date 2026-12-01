@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Article Page</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let loginStatus =
+            localStorage.getItem("loggedIn")
+            === "true"
+            ? "Logged In"
+            : "Guest";
+
+        if(window.s){
+
+            s.eVar1 = loginStatus;
+        }
+        $("#logoutBtn").click(function(){
+
+            localStorage.clear();
+
+            if(window.s){
+
+                s.linkTrackVars =
+                    "events,eVar6";
+
+                s.linkTrackEvents =
+                    "event8";
+
+                s.events =
+                    "event8";
+
+                s.eVar6 =
+                    "Logout";
+
+                s.tl(
+                    true,
+                    "o",
+                    "Logout"
+                );
+            }
+
+            window.location =
+            "login.html";
+        });
+    </script>
+    <style>
+        body{
+            font-family:Arial;
+            max-width:800px;
+            margin:auto;
+            padding:20px;
+            line-height:1.8;
+        }
+
+        .section{
+            height:800px;
+            padding:20px;
+            border-bottom:1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <button id="logoutBtn">Logout</button>
+</div>
+<h1>Adobe Analytics Content Depth Demo</h1>
+
+<div class="section">
+    <h2>Introduction</h2>
+    <p>Lots of content here...</p>
+</div>
+
+<div class="section">
+    <h2>Products</h2>
+    <p>Lots of content here...</p>
+</div>
+
+<div class="section">
+    <h2>Customer Reviews</h2>
+    <p>Lots of content here...</p>
+</div>
+
+<div class="section">
+    <h2>Summary</h2>
+    <p>Lots of content here...</p>
+</div>
+
+<script src="contentDepth.js"></script>
+
+</body>
+</html>

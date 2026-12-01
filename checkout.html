@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Checkout</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+        body{
+            font-family:Arial;
+            padding:20px;
+        }
+
+        .product{
+            border:1px solid #ddd;
+            padding:15px;
+            margin:15px;
+            width:250px;
+            display:inline-block;
+        }
+
+        button{
+            background:#0078d4;
+            color:white;
+            border:none;
+            padding:10px;
+            cursor:pointer;
+        }
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <button id="logoutBtn">Logout</button>
+</div>
+<h1>Order Confirmation</h1>
+
+<p>Your order has been placed successfully.</p>
+
+<button id="purchaseBtn">
+Complete Purchase
+</button>
+
+<script>
+
+$("#purchaseBtn").click(function(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+    let productString="";
+
+    $.each(cart,function(i,p){
+
+        productString+=
+        ";" +
+        p.name +
+        ";1;" +
+        p.price;
+
+        if(i!==cart.length-1){
+            productString+=",";
+        }
+
+    });
+
+    /*
+       Adobe Purchase Event
+    */
+
+    if(window.s){
+
+        s.purchaseID =
+           "ORDER-" +
+           new Date().getTime();
+
+        s.events="purchase";
+
+        s.products=productString;
+
+        s.t();
+    }
+
+    alert("Purchase Completed");
+
+    localStorage.removeItem("cart");
+});
+        $("#logoutBtn").click(function(){
+
+            localStorage.clear();
+
+            if(window.s){
+
+                s.linkTrackVars =
+                    "events,eVar6";
+
+                s.linkTrackEvents =
+                    "event8";
+
+                s.events =
+                    "event8";
+
+                s.eVar6 =
+                    "Logout";
+
+                s.tl(
+                    true,
+                    "o",
+                    "Logout"
+                );
+            }
+
+            window.location =
+            "login.html";
+        });
+    
+
+</script>
+<script>
+        let loginStatus =
+            localStorage.getItem("loggedIn")
+            === "true"
+            ? "Logged In"
+            : "Guest";
+
+        if(window.s){
+
+            s.eVar1 = loginStatus;
+        }
+    </script>
+</body>
+</html>

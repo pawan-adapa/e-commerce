@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Analytics Demo</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let loginStatus =
+            localStorage.getItem("loggedIn")
+            === "true"
+            ? "Logged In"
+            : "Guest";
+
+        if(window.s){
+
+            s.eVar1 = loginStatus;
+        }
+        $("#logoutBtn").click(function(){
+
+            localStorage.clear();
+
+            if(window.s){
+
+                s.linkTrackVars =
+                    "events,eVar6";
+
+                s.linkTrackEvents =
+                    "event8";
+
+                s.events =
+                    "event8";
+
+                s.eVar6 =
+                    "Logout";
+
+                s.tl(
+                    true,
+                    "o",
+                    "Logout"
+                );
+            }
+
+            window.location =
+            "login.html";
+        });
+    
+    </script>
+    <style>
+        body{
+            font-family:Arial;
+            padding:20px;
+            text-align:center;
+        }
+
+        video{
+            width:800px;
+            max-width:100%;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <button id="logoutBtn">Logout</button>
+</div>
+<h1>Video Analytics Demo</h1>
+
+<video id="demoVideo" controls>
+    <source src="sample-video.mp4" type="video/mp4">
+</video>
+
+<script src="videoTracking.js"></script>
+
+</body>
+</html>
