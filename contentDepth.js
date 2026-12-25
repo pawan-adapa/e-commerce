@@ -1,70 +1,74 @@
-let depth25 = false;
-let depth50 = false;
-let depth75 = false;
-let depth100 = false;
+$(document).ready(function () {
 
-$(window).on("scroll", function () {
+    const milestones = [25, 50, 75, 100];
 
-    let scrollTop = $(window).scrollTop();
+    const trackedMilestones = new Set();
 
-    let documentHeight =
-        $(document).height() - $(window).height();
+    function trackContentDepth(depth) {
 
-    let percentage =
-      Math.round((scrollTop / documentHeight) * 100);
+        console.log("Content Depth:", depth + "%");
 
-    if (percentage >= 25 && !depth25) {
+        if (window.s) {
 
-        depth25 = true;
+            s.linkTrackVars = "events,eVar10";
+            s.linkTrackEvents = "event10";
 
-        sendContentDepth(25);
+            s.events = "event10";
+            s.eVar10 = depth + "%";
+
+            s.tl(
+                true,
+                "o",
+                "Content Depth - " + depth + "%"
+            );
+
+            s.events = "";
+            s.eVar10 = "";
+        }
     }
 
-    if (percentage >= 50 && !depth50) {
+    function updateScrollDepth() {
 
-        depth50 = true;
+        const scrollTop = $(window).scrollTop();
 
-        sendContentDepth(50);
+        const scrollableHeight =
+            $(document).height() - $(window).height();
+
+        const percentage = scrollableHeight > 0
+            ? Math.min(
+                100,
+                Math.max(
+                    0,
+                    (scrollTop / scrollableHeight) * 100
+                )
+            )
+            : 100;
+
+        $("#progressBar").css(
+            "width",
+            percentage + "%"
+        );
+
+        milestones.forEach(function (milestone) {
+
+            if (
+                percentage >= milestone &&
+                !trackedMilestones.has(milestone)
+            ) {
+
+                trackedMilestones.add(milestone);
+
+                trackContentDepth(milestone);
+            }
+
+        });
     }
 
-    if (percentage >= 75 && !depth75) {
+    $(window).on(
+        "scroll resize",
+        updateScrollDepth
+    );
 
-        depth75 = true;
-
-        sendContentDepth(75);
-    }
-
-    if (percentage >= 100 && !depth100) {
-
-        depth100 = true;
-
-        sendContentDepth(100);
-    }
+    updateScrollDepth();
 
 });
-
-
-function sendContentDepth(depth){
-
-    console.log("Content Depth:", depth + "%");
-
-    if(window.s){
-
-        s.linkTrackVars =
-            "events,eVar10";
-
-        s.linkTrackEvents =
-            "event10";
-
-        s.events = "event10";
-
-        s.eVar10 =
-            depth + "%";
-
-        s.tl(
-            true,
-            "o",
-            "Content Depth - " + depth + "%"
-        );
-    }
-}
